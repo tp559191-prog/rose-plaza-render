@@ -1,0 +1,3960 @@
+{
+ "shots": {
+  "fps": 30,
+  "width": 720,
+  "height": 960,
+  "shots": [
+   {
+    "id": "s01_establish",
+    "frames": 24,
+    "set": "tabletPlaza",
+    "look": "DAY_SUN",
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -8
+     ],
+     "extent": 50
+    },
+    "actors": [
+     {
+      "character": "boy",
+      "pos": [
+       10,
+       -1
+      ],
+      "yaw": -90,
+      "faces": [
+       {
+        "f": 0,
+        "v": "neutralTalk"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "walk",
+        "at": -100
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         10,
+         -1
+        ]
+       },
+       {
+        "f": 24,
+        "pos": [
+         9.2,
+         -1
+        ]
+       }
+      ]
+     },
+     {
+      "character": "girl",
+      "pos": [
+       -1.2,
+       -1.2
+      ],
+      "yaw": 35,
+      "faces": [
+       {
+        "f": 0,
+        "v": "happyArcs"
+       }
+      ]
+     }
+    ],
+    "vfx": [
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         -0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": -0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.0,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 45,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        0,
+        5.2,
+        18
+       ],
+       "target": [
+        0,
+        3.2,
+        -6
+       ]
+      },
+      {
+       "f": 24,
+       "pos": [
+        -0.5,
+        5.0,
+        15
+       ],
+       "target": [
+        0,
+        3.3,
+        -6
+       ],
+       "ease": "easeOutQuad"
+      }
+     ]
+    }
+   },
+   {
+    "id": "s02_boy_enters",
+    "frames": 33,
+    "set": "tabletPlaza",
+    "look": "DAY_SUN",
+    "shadow": {
+     "focus": [
+      2,
+      0,
+      -6
+     ],
+     "extent": 50
+    },
+    "actors": [
+     {
+      "character": "boy",
+      "pos": [
+       8.5,
+       -1
+      ],
+      "yaw": -90,
+      "faces": [
+       {
+        "f": 0,
+        "v": "neutralTalk"
+       },
+       {
+        "f": 18,
+        "v": "bigHappy"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "walk",
+        "at": -100
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         8.5,
+         -1
+        ]
+       },
+       {
+        "f": 33,
+        "pos": [
+         4.8,
+         -1
+        ]
+       }
+      ],
+      "look": [
+       0.02,
+       -0.01
+      ]
+     },
+     {
+      "character": "girl",
+      "pos": [
+       -1.2,
+       -1.2
+      ],
+      "yaw": 35,
+      "faces": [
+       {
+        "f": 0,
+        "v": "happyArcs"
+       }
+      ]
+     }
+    ],
+    "vfx": [
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         -0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": -0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.0,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        6.5,
+        4.3,
+        8.5
+       ],
+       "target": [
+        5.5,
+        3.7,
+        -1
+       ]
+      },
+      {
+       "f": 33,
+       "pos": [
+        5.2,
+        4.2,
+        7.5
+       ],
+       "target": [
+        4.5,
+        3.8,
+        -1
+       ],
+       "ease": "easeOutQuad"
+      }
+     ]
+    }
+   },
+   {
+    "id": "s03_boy_stroll",
+    "frames": 21,
+    "set": "tabletPlaza",
+    "look": "DAY_SUN",
+    "shadow": {
+     "focus": [
+      2,
+      0,
+      -6
+     ],
+     "extent": 45
+    },
+    "actors": [
+     {
+      "character": "boy",
+      "pos": [
+       4.8,
+       -1
+      ],
+      "yaw": -90,
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       },
+       {
+        "f": 10,
+        "v": "smug"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "walk",
+        "at": -100
+       },
+       {
+        "clip": "shrugOut",
+        "at": 8
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         4.8,
+         -1
+        ]
+       },
+       {
+        "f": 21,
+        "pos": [
+         3.2,
+         -1
+        ]
+       }
+      ]
+     },
+     {
+      "character": "girl",
+      "pos": [
+       -1.2,
+       -1.2
+      ],
+      "yaw": 35,
+      "faces": [
+       {
+        "f": 0,
+        "v": "happyArcs"
+       }
+      ]
+     }
+    ],
+    "vfx": [
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         -0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": -0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.0,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        4.8,
+        4.1,
+        6.5
+       ],
+       "target": [
+        3.8,
+        3.8,
+        -1
+       ]
+      },
+      {
+       "f": 21,
+       "pos": [
+        4.2,
+        4.1,
+        5.8
+       ],
+       "target": [
+        3.3,
+        3.8,
+        -1
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "s04_boy_notices",
+    "frames": 24,
+    "set": "tabletPlaza",
+    "look": "DAY_SUN",
+    "shadow": {
+     "focus": [
+      2,
+      0,
+      -4
+     ],
+     "extent": 35
+    },
+    "actors": [
+     {
+      "character": "boy",
+      "pos": [
+       3.0,
+       -1
+      ],
+      "yaw": -95,
+      "faces": [
+       {
+        "f": 0,
+        "v": "neutralTalk"
+       },
+       {
+        "f": 8,
+        "v": "worried"
+       },
+       {
+        "f": 16,
+        "v": "bigHappy"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "handUpQuick",
+        "at": 14
+       }
+      ],
+      "look": [
+       -0.04,
+       0.0
+      ]
+     },
+     {
+      "character": "girl",
+      "pos": [
+       -1.2,
+       -1.2
+      ],
+      "yaw": 35,
+      "faces": [
+       {
+        "f": 0,
+        "v": "happyArcs"
+       }
+      ]
+     }
+    ],
+    "vfx": [
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         -0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": -0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.0,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 43,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        4.8,
+        4.7,
+        3.5
+       ],
+       "target": [
+        3.0,
+        4.3,
+        -1
+       ]
+      },
+      {
+       "f": 24,
+       "pos": [
+        4.5,
+        4.7,
+        3.0
+       ],
+       "target": [
+        3.0,
+        4.35,
+        -1
+       ],
+       "ease": "easeOutQuad"
+      }
+     ]
+    }
+   },
+   {
+    "id": "s05_girl_reveal",
+    "frames": 30,
+    "set": "tabletPlaza",
+    "look": "DAY_SUN",
+    "shadow": {
+     "focus": [
+      -1,
+      0,
+      -6
+     ],
+     "extent": 40
+    },
+    "actors": [
+     {
+      "character": "boy",
+      "pos": [
+       2.8,
+       -1
+      ],
+      "yaw": -100,
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       }
+      ]
+     },
+     {
+      "character": "girl",
+      "pos": [
+       -1.2,
+       -1.2
+      ],
+      "yaw": 25,
+      "faces": [
+       {
+        "f": 0,
+        "v": "happyArcs"
+       },
+       {
+        "f": 15,
+        "v": "bigHappy"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "shrugOut",
+        "at": 10
+       }
+      ]
+     }
+    ],
+    "vfx": [
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         -0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": -0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.0,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 46,
+     "keys": [
+      {
+       "f": -1,
+       "pos": [
+        1.5,
+        4.4,
+        8.5
+       ],
+       "target": [
+        -0.8,
+        3.8,
+        -1.2
+       ]
+      },
+      {
+       "f": 4,
+       "pos": [
+        -0.2,
+        4.3,
+        5.5
+       ],
+       "target": [
+        -1.0,
+        3.9,
+        -1.2
+       ],
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 30,
+       "pos": [
+        -0.5,
+        4.2,
+        4.8
+       ],
+       "target": [
+        -1.0,
+        3.95,
+        -1.2
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "s06_girl_turns",
+    "frames": 30,
+    "set": "tabletPlaza",
+    "look": "DAY_SUN",
+    "shadow": {
+     "focus": [
+      -1,
+      0,
+      -5
+     ],
+     "extent": 35
+    },
+    "actors": [
+     {
+      "character": "boy",
+      "pos": [
+       2.6,
+       -1
+      ],
+      "yaw": -105,
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       }
+      ]
+     },
+     {
+      "character": "girl",
+      "pos": [
+       -1.2,
+       -1.2
+      ],
+      "yaw": 60,
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       },
+       {
+        "f": 18,
+        "v": "dotSmile"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "handUpQuick",
+        "at": 6
+       }
+      ],
+      "look": [
+       0.04,
+       0.0
+      ]
+     }
+    ],
+    "vfx": [
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         -0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": -0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.0,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 44,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -0.2,
+        4.5,
+        4.2
+       ],
+       "target": [
+        -1.1,
+        4.1,
+        -1.2
+       ]
+      },
+      {
+       "f": 30,
+       "pos": [
+        -0.5,
+        4.5,
+        3.6
+       ],
+       "target": [
+        -1.1,
+        4.15,
+        -1.2
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "s07_eye_boy",
+    "frames": 18,
+    "set": "tabletPlaza",
+    "look": "DAY_SUN",
+    "shadow": {
+     "focus": [
+      1,
+      0,
+      -4
+     ],
+     "extent": 35
+    },
+    "actors": [
+     {
+      "character": "boy",
+      "pos": [
+       2.4,
+       -0.9
+      ],
+      "yaw": -110,
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       },
+       {
+        "f": 10,
+        "v": "smug"
+       }
+      ],
+      "look": [
+       -0.04,
+       -0.01
+      ]
+     },
+     {
+      "character": "girl",
+      "pos": [
+       -1.2,
+       -1.2
+      ],
+      "yaw": 70,
+      "faces": [
+       {
+        "f": 0,
+        "v": "dotSmile"
+       }
+      ]
+     }
+    ],
+    "vfx": [
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         -0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": -0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.0,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 46,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -0.2,
+        4.4,
+        2.8
+       ],
+       "target": [
+        2.2,
+        4.0,
+        -0.9
+       ]
+      },
+      {
+       "f": 18,
+       "pos": [
+        -0.4,
+        4.4,
+        2.4
+       ],
+       "target": [
+        2.2,
+        4.05,
+        -0.9
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "s08_eye_girl",
+    "frames": 30,
+    "set": "tabletPlaza",
+    "look": "DAY_SUN",
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 30
+    },
+    "actors": [
+     {
+      "character": "boy",
+      "pos": [
+       2.2,
+       -0.9
+      ],
+      "yaw": -115,
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       }
+      ]
+     },
+     {
+      "character": "girl",
+      "pos": [
+       -1.2,
+       -1.2
+      ],
+      "yaw": 75,
+      "faces": [
+       {
+        "f": 0,
+        "v": "dotSmile"
+       },
+       {
+        "f": 12,
+        "v": "bigHappy"
+       },
+       {
+        "f": 24,
+        "v": "happyArcs"
+       }
+      ],
+      "look": [
+       0.04,
+       0.0
+      ]
+     }
+    ],
+    "vfx": [
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         -0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": -0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.0,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 44,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        1.2,
+        4.6,
+        2.6
+       ],
+       "target": [
+        -1.0,
+        4.2,
+        -1.1
+       ]
+      },
+      {
+       "f": 30,
+       "pos": [
+        0.9,
+        4.6,
+        2.2
+       ],
+       "target": [
+        -1.0,
+        4.25,
+        -1.1
+       ],
+       "ease": "easeOutQuad"
+      }
+     ]
+    }
+   },
+   {
+    "id": "s09_approach",
+    "frames": 24,
+    "set": "tabletPlaza",
+    "look": "DAY_SUN",
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -5
+     ],
+     "extent": 40
+    },
+    "actors": [
+     {
+      "character": "boy",
+      "pos": [
+       2.2,
+       -0.9
+      ],
+      "yaw": -110,
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "walk",
+        "at": -100
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         2.2,
+         -0.9
+        ]
+       },
+       {
+        "f": 24,
+        "pos": [
+         0.8,
+         -1.0
+        ]
+       }
+      ]
+     },
+     {
+      "character": "girl",
+      "pos": [
+       -1.2,
+       -1.2
+      ],
+      "yaw": 80,
+      "faces": [
+       {
+        "f": 0,
+        "v": "happyArcs"
+       },
+       {
+        "f": 12,
+        "v": "bigHappy"
+       }
+      ]
+     }
+    ],
+    "vfx": [
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         -0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": -0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.0,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        2.0,
+        4.2,
+        6.0
+       ],
+       "target": [
+        0.8,
+        3.7,
+        -1.0
+       ]
+      },
+      {
+       "f": 24,
+       "pos": [
+        1.4,
+        4.2,
+        5.2
+       ],
+       "target": [
+        0.2,
+        3.8,
+        -1.0
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "s10_rose_reveal",
+    "frames": 30,
+    "set": "tabletPlaza",
+    "look": "DAY_SUN",
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 30
+    },
+    "actors": [
+     {
+      "character": "boy",
+      "pos": [
+       0.8,
+       -1.0
+      ],
+      "yaw": -115,
+      "faces": [
+       {
+        "f": 0,
+        "v": "smug"
+       },
+       {
+        "f": 10,
+        "v": "bigHappy"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "presentPlate",
+        "at": 4
+       },
+       {
+        "clip": "reachForward",
+        "at": 18
+       }
+      ]
+     },
+     {
+      "character": "girl",
+      "pos": [
+       -1.2,
+       -1.2
+      ],
+      "yaw": 85,
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       }
+      ]
+     }
+    ],
+    "vfx": [
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         -0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": -0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.0,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     },
+     {
+      "type": "props",
+      "follow": 0,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "cyl",
+        "pos": [
+         -0.65,
+         2.6,
+         0.85
+        ],
+        "size": [
+         0.06,
+         1.4
+        ],
+        "color": "#3f8a3a"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -0.65,
+         3.35,
+         0.85
+        ],
+        "size": [
+         0.22,
+         0.22,
+         0.22
+        ],
+        "color": "#d62828"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -0.65,
+         3.52,
+         0.85
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ff4b5c"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 44,
+     "keys": [
+      {
+       "f": -1,
+       "pos": [
+        2.8,
+        4.5,
+        4.5
+       ],
+       "target": [
+        0.9,
+        3.9,
+        -1.0
+       ]
+      },
+      {
+       "f": 4,
+       "pos": [
+        2.2,
+        4.5,
+        3.2
+       ],
+       "target": [
+        0.9,
+        4.0,
+        -1.0
+       ],
+       "ease": "easeOutCubic"
+      },
+      {
+       "f": 30,
+       "pos": [
+        1.9,
+        4.5,
+        2.8
+       ],
+       "target": [
+        0.9,
+        4.05,
+        -1.0
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "s11_rose_offer",
+    "frames": 30,
+    "set": "tabletPlaza",
+    "look": "DAY_SUN",
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 35
+    },
+    "actors": [
+     {
+      "character": "boy",
+      "pos": [
+       0.6,
+       -1.0
+      ],
+      "yaw": -110,
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       },
+       {
+        "f": 15,
+        "v": "dotSmile"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "reachForward",
+        "at": -20
+       }
+      ]
+     },
+     {
+      "character": "girl",
+      "pos": [
+       -1.0,
+       -1.0
+      ],
+      "yaw": 95,
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       },
+       {
+        "f": 10,
+        "v": "laugh"
+       },
+       {
+        "f": 22,
+        "v": "bigHappy"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "handUpQuick",
+        "at": 8
+       }
+      ]
+     }
+    ],
+    "vfx": [
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         -0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": -0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.0,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     },
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "cyl",
+        "pos": [
+         -0.2,
+         2.7,
+         -0.3
+        ],
+        "size": [
+         0.06,
+         1.2
+        ],
+        "color": "#3f8a3a",
+        "rotZ": 0.8
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -0.55,
+         3.25,
+         -0.3
+        ],
+        "size": [
+         0.22,
+         0.22,
+         0.22
+        ],
+        "color": "#d62828"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -0.55,
+         3.42,
+         -0.3
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ff4b5c"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        0.2,
+        4.3,
+        5.0
+       ],
+       "target": [
+        -0.2,
+        3.9,
+        -1.0
+       ]
+      },
+      {
+       "f": 30,
+       "pos": [
+        -0.1,
+        4.3,
+        4.3
+       ],
+       "target": [
+        -0.2,
+        3.95,
+        -1.0
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "s12_accept",
+    "frames": 21,
+    "set": "tabletPlaza",
+    "look": "DAY_SUN",
+    "shadow": {
+     "focus": [
+      -1,
+      0,
+      -4
+     ],
+     "extent": 30
+    },
+    "actors": [
+     {
+      "character": "boy",
+      "pos": [
+       0.6,
+       -1.0
+      ],
+      "yaw": -105,
+      "faces": [
+       {
+        "f": 0,
+        "v": "dotSmile"
+       },
+       {
+        "f": 10,
+        "v": "bigHappy"
+       }
+      ]
+     },
+     {
+      "character": "girl",
+      "pos": [
+       -1.0,
+       -1.0
+      ],
+      "yaw": 100,
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       },
+       {
+        "f": 8,
+        "v": "happyArcs"
+       },
+       {
+        "f": 16,
+        "v": "bigHappy"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "reachForward",
+        "at": 4
+       }
+      ],
+      "look": [
+       0.03,
+       -0.01
+      ]
+     }
+    ],
+    "vfx": [
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         -0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": -0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.0,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     },
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "cyl",
+        "pos": [
+         0.55,
+         2.7,
+         0.8
+        ],
+        "size": [
+         0.06,
+         1.2
+        ],
+        "color": "#3f8a3a",
+        "rotZ": -0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.75,
+         3.25,
+         0.8
+        ],
+        "size": [
+         0.22,
+         0.22,
+         0.22
+        ],
+        "color": "#d62828"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.75,
+         3.42,
+         0.8
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ff4b5c"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 43,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        0.8,
+        4.7,
+        2.8
+       ],
+       "target": [
+        -0.9,
+        4.25,
+        -1.0
+       ]
+      },
+      {
+       "f": 21,
+       "pos": [
+        0.6,
+        4.7,
+        2.4
+       ],
+       "target": [
+        -0.9,
+        4.3,
+        -1.0
+       ],
+       "ease": "easeOutQuad"
+      }
+     ]
+    }
+   },
+   {
+    "id": "s13_shy_together",
+    "frames": 21,
+    "set": "tabletPlaza",
+    "look": "DAY_SUN",
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 35
+    },
+    "actors": [
+     {
+      "character": "boy",
+      "pos": [
+       0.3,
+       -1.0
+      ],
+      "yaw": -100,
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       },
+       {
+        "f": 12,
+        "v": "dotSmile"
+       }
+      ],
+      "look": [
+       -0.03,
+       0.0
+      ]
+     },
+     {
+      "character": "girl",
+      "pos": [
+       -0.6,
+       -1.0
+      ],
+      "yaw": 95,
+      "faces": [
+       {
+        "f": 0,
+        "v": "dotSmile"
+       },
+       {
+        "f": 10,
+        "v": "bigHappy"
+       }
+      ],
+      "look": [
+       0.03,
+       0.0
+      ]
+     }
+    ],
+    "vfx": [
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         -0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": -0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.0,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     },
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "cyl",
+        "pos": [
+         0.55,
+         2.7,
+         0.8
+        ],
+        "size": [
+         0.06,
+         1.2
+        ],
+        "color": "#3f8a3a",
+        "rotZ": -0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.75,
+         3.25,
+         0.8
+        ],
+        "size": [
+         0.22,
+         0.22,
+         0.22
+        ],
+        "color": "#d62828"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.75,
+         3.42,
+         0.8
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ff4b5c"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -0.2,
+        4.2,
+        5.2
+       ],
+       "target": [
+        -0.1,
+        3.9,
+        -1.0
+       ]
+      },
+      {
+       "f": 21,
+       "pos": [
+        -0.2,
+        4.2,
+        4.5
+       ],
+       "target": [
+        -0.1,
+        3.95,
+        -1.0
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "s14_linked_heart",
+    "frames": 30,
+    "set": "tabletPlaza",
+    "look": "DAY_SUN",
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 30
+    },
+    "actors": [
+     {
+      "character": "boy",
+      "pos": [
+       0.25,
+       -1.0
+      ],
+      "yaw": -95,
+      "faces": [
+       {
+        "f": 0,
+        "v": "dotSmile"
+       },
+       {
+        "f": 15,
+        "v": "bigHappy"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "reachForward",
+        "at": -20
+       }
+      ],
+      "look": [
+       -0.02,
+       0.01
+      ]
+     },
+     {
+      "character": "girl",
+      "pos": [
+       -0.55,
+       -1.0
+      ],
+      "yaw": 90,
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       },
+       {
+        "f": 15,
+        "v": "happyArcs"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "reachForward",
+        "at": -20
+       }
+      ],
+      "look": [
+       0.02,
+       0.01
+      ]
+     }
+    ],
+    "vfx": [
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         -0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": -0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.0,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     },
+     {
+      "type": "props",
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         -0.33,
+         3.0,
+         -0.3
+        ],
+        "size": [
+         0.22,
+         0.22,
+         0.18
+        ],
+        "color": "#e63946"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.03,
+         3.0,
+         -0.3
+        ],
+        "size": [
+         0.22,
+         0.22,
+         0.18
+        ],
+        "color": "#e63946"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -0.15,
+         2.88,
+         -0.3
+        ],
+        "size": [
+         0.2,
+         0.2,
+         0.18
+        ],
+        "color": "#e63946",
+        "rotZ": 0.785
+       },
+       {
+        "shape": "box",
+        "pos": [
+         -0.15,
+         3.05,
+         -0.3
+        ],
+        "size": [
+         0.1,
+         0.1,
+         0.18
+        ],
+        "color": "#ff7b8a"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 48,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -0.1,
+        3.8,
+        3.2
+       ],
+       "target": [
+        -0.15,
+        3.5,
+        -0.8
+       ]
+      },
+      {
+       "f": 30,
+       "pos": [
+        -0.1,
+        3.7,
+        2.8
+       ],
+       "target": [
+        -0.15,
+        3.45,
+        -0.8
+       ],
+       "ease": "easeOutQuad"
+      }
+     ]
+    }
+   },
+   {
+    "id": "s15_walk_together",
+    "frames": 33,
+    "set": "tabletPlaza",
+    "look": "DAY_SUN",
+    "shadow": {
+     "focus": [
+      -1,
+      0,
+      -5
+     ],
+     "extent": 45
+    },
+    "actors": [
+     {
+      "character": "boy",
+      "pos": [
+       0.25,
+       -1.0
+      ],
+      "yaw": -90,
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "walk",
+        "at": -100
+       },
+       {
+        "clip": "reachForward",
+        "at": -20
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         0.25,
+         -1.0
+        ]
+       },
+       {
+        "f": 33,
+        "pos": [
+         -2.8,
+         -1.0
+        ]
+       }
+      ]
+     },
+     {
+      "character": "girl",
+      "pos": [
+       -0.65,
+       -1.0
+      ],
+      "yaw": -90,
+      "faces": [
+       {
+        "f": 0,
+        "v": "happyArcs"
+       },
+       {
+        "f": 16,
+        "v": "bigHappy"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "walk",
+        "at": -100
+       },
+       {
+        "clip": "reachForward",
+        "at": -20
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         -0.65,
+         -1.0
+        ]
+       },
+       {
+        "f": 33,
+        "pos": [
+         -3.7,
+         -1.0
+        ]
+       }
+      ]
+     }
+    ],
+    "vfx": [
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         -0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": -0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.0,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     },
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         0.27,
+         3.0,
+         0.7
+        ],
+        "size": [
+         0.22,
+         0.22,
+         0.18
+        ],
+        "color": "#e63946"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.63,
+         3.0,
+         0.7
+        ],
+        "size": [
+         0.22,
+         0.22,
+         0.18
+        ],
+        "color": "#e63946"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.45,
+         2.88,
+         0.7
+        ],
+        "size": [
+         0.2,
+         0.2,
+         0.18
+        ],
+        "color": "#e63946",
+        "rotZ": 0.785
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.45,
+         3.05,
+         0.7
+        ],
+        "size": [
+         0.1,
+         0.1,
+         0.18
+        ],
+        "color": "#ff7b8a"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        1.5,
+        4.2,
+        5.5
+       ],
+       "target": [
+        -1.0,
+        3.7,
+        -1.0
+       ]
+      },
+      {
+       "f": 33,
+       "pos": [
+        0.2,
+        4.2,
+        4.8
+       ],
+       "target": [
+        -2.5,
+        3.7,
+        -1.0
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "s16_walk_wide",
+    "frames": 27,
+    "set": "tabletPlaza",
+    "look": "DAY_SUN",
+    "shadow": {
+     "focus": [
+      -3,
+      0,
+      -8
+     ],
+     "extent": 60
+    },
+    "actors": [
+     {
+      "character": "boy",
+      "pos": [
+       -2.8,
+       -1.0
+      ],
+      "yaw": -90,
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "walk",
+        "at": -100
+       },
+       {
+        "clip": "reachForward",
+        "at": -20
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         -2.8,
+         -1.0
+        ]
+       },
+       {
+        "f": 27,
+        "pos": [
+         -5.2,
+         -1.0
+        ]
+       }
+      ]
+     },
+     {
+      "character": "girl",
+      "pos": [
+       -3.7,
+       -1.0
+      ],
+      "yaw": -90,
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "walk",
+        "at": -100
+       },
+       {
+        "clip": "reachForward",
+        "at": -20
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         -3.7,
+         -1.0
+        ]
+       },
+       {
+        "f": 27,
+        "pos": [
+         -6.1,
+         -1.0
+        ]
+       }
+      ]
+     }
+    ],
+    "vfx": [
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         -0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": -0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.0,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     },
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         0.27,
+         3.0,
+         0.7
+        ],
+        "size": [
+         0.22,
+         0.22,
+         0.18
+        ],
+        "color": "#e63946"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.63,
+         3.0,
+         0.7
+        ],
+        "size": [
+         0.22,
+         0.22,
+         0.18
+        ],
+        "color": "#e63946"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.45,
+         2.88,
+         0.7
+        ],
+        "size": [
+         0.2,
+         0.2,
+         0.18
+        ],
+        "color": "#e63946",
+        "rotZ": 0.785
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.45,
+         3.05,
+         0.7
+        ],
+        "size": [
+         0.1,
+         0.1,
+         0.18
+        ],
+        "color": "#ff7b8a"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 46,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        0.5,
+        5.0,
+        12.0
+       ],
+       "target": [
+        -3.5,
+        3.2,
+        -2.0
+       ]
+      },
+      {
+       "f": 27,
+       "pos": [
+        -1.5,
+        4.8,
+        10.5
+       ],
+       "target": [
+        -4.8,
+        3.2,
+        -2.0
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "s17_look_each_other",
+    "frames": 30,
+    "set": "tabletPlaza",
+    "look": "DAY_SUN",
+    "shadow": {
+     "focus": [
+      -4,
+      0,
+      -6
+     ],
+     "extent": 50
+    },
+    "actors": [
+     {
+      "character": "boy",
+      "pos": [
+       -5.2,
+       -1.0
+      ],
+      "yaw": -85,
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       },
+       {
+        "f": 15,
+        "v": "dotSmile"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "walk",
+        "at": -100
+       },
+       {
+        "clip": "reachForward",
+        "at": -20
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         -5.2,
+         -1.0
+        ]
+       },
+       {
+        "f": 30,
+        "pos": [
+         -7.6,
+         -1.0
+        ]
+       }
+      ],
+      "look": [
+       -0.03,
+       0.0
+      ]
+     },
+     {
+      "character": "girl",
+      "pos": [
+       -6.1,
+       -1.0
+      ],
+      "yaw": -95,
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       },
+       {
+        "f": 15,
+        "v": "happyArcs"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "walk",
+        "at": -100
+       },
+       {
+        "clip": "reachForward",
+        "at": -20
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         -6.1,
+         -1.0
+        ]
+       },
+       {
+        "f": 30,
+        "pos": [
+         -8.5,
+         -1.0
+        ]
+       }
+      ],
+      "look": [
+       0.03,
+       0.0
+      ]
+     }
+    ],
+    "vfx": [
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         -0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": -0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.0,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     },
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         0.27,
+         3.0,
+         0.7
+        ],
+        "size": [
+         0.22,
+         0.22,
+         0.18
+        ],
+        "color": "#e63946"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.63,
+         3.0,
+         0.7
+        ],
+        "size": [
+         0.22,
+         0.22,
+         0.18
+        ],
+        "color": "#e63946"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.45,
+         2.88,
+         0.7
+        ],
+        "size": [
+         0.2,
+         0.2,
+         0.18
+        ],
+        "color": "#e63946",
+        "rotZ": 0.785
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.45,
+         3.05,
+         0.7
+        ],
+        "size": [
+         0.1,
+         0.1,
+         0.18
+        ],
+        "color": "#ff7b8a"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -3.0,
+        4.3,
+        6.0
+       ],
+       "target": [
+        -6.2,
+        3.8,
+        -1.0
+       ]
+      },
+      {
+       "f": 30,
+       "pos": [
+        -4.2,
+        4.3,
+        5.2
+       ],
+       "target": [
+        -7.2,
+        3.8,
+        -1.0
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "s18_dusk_shift",
+    "frames": 18,
+    "set": "tabletPlaza",
+    "look": "DUSK_MAGENTA",
+    "shadow": {
+     "focus": [
+      -6,
+      0,
+      -8
+     ],
+     "extent": 55
+    },
+    "setParams": {
+     "houses": {
+      "lit": 0.7
+     }
+    },
+    "actors": [
+     {
+      "character": "boy",
+      "pos": [
+       -7.6,
+       -1.0
+      ],
+      "yaw": -90,
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "walk",
+        "at": -100
+       },
+       {
+        "clip": "reachForward",
+        "at": -20
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         -7.6,
+         -1.0
+        ]
+       },
+       {
+        "f": 18,
+        "pos": [
+         -9.0,
+         -1.0
+        ]
+       }
+      ]
+     },
+     {
+      "character": "girl",
+      "pos": [
+       -8.5,
+       -1.0
+      ],
+      "yaw": -90,
+      "faces": [
+       {
+        "f": 0,
+        "v": "happyArcs"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "walk",
+        "at": -100
+       },
+       {
+        "clip": "reachForward",
+        "at": -20
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         -8.5,
+         -1.0
+        ]
+       },
+       {
+        "f": 18,
+        "pos": [
+         -9.9,
+         -1.0
+        ]
+       }
+      ]
+     }
+    ],
+    "vfx": [
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         -0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": -0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.0,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     },
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         0.27,
+         3.0,
+         0.7
+        ],
+        "size": [
+         0.22,
+         0.22,
+         0.18
+        ],
+        "color": "#e63946"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.63,
+         3.0,
+         0.7
+        ],
+        "size": [
+         0.22,
+         0.22,
+         0.18
+        ],
+        "color": "#e63946"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.45,
+         2.88,
+         0.7
+        ],
+        "size": [
+         0.2,
+         0.2,
+         0.18
+        ],
+        "color": "#e63946",
+        "rotZ": 0.785
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.45,
+         3.05,
+         0.7
+        ],
+        "size": [
+         0.1,
+         0.1,
+         0.18
+        ],
+        "color": "#ff7b8a"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 46,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -5.0,
+        4.5,
+        7.5
+       ],
+       "target": [
+        -8.2,
+        3.7,
+        -1.5
+       ]
+      },
+      {
+       "f": 18,
+       "pos": [
+        -5.8,
+        4.4,
+        6.8
+       ],
+       "target": [
+        -8.8,
+        3.7,
+        -1.5
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "s19_final_close",
+    "frames": 33,
+    "set": "tabletPlaza",
+    "look": "DUSK_MAGENTA",
+    "shadow": {
+     "focus": [
+      -7,
+      0,
+      -6
+     ],
+     "extent": 45
+    },
+    "actors": [
+     {
+      "character": "boy",
+      "pos": [
+       -8.8,
+       -1.0
+      ],
+      "yaw": -100,
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       },
+       {
+        "f": 18,
+        "v": "dotSmile"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "reachForward",
+        "at": -20
+       }
+      ],
+      "look": [
+       -0.03,
+       0.0
+      ]
+     },
+     {
+      "character": "girl",
+      "pos": [
+       -9.7,
+       -1.0
+      ],
+      "yaw": 80,
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       },
+       {
+        "f": 18,
+        "v": "happyArcs"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "reachForward",
+        "at": -20
+       }
+      ],
+      "look": [
+       0.03,
+       0.0
+      ]
+     }
+    ],
+    "vfx": [
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         -0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": -0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.0,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     },
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         0.27,
+         3.0,
+         0.7
+        ],
+        "size": [
+         0.22,
+         0.22,
+         0.18
+        ],
+        "color": "#e63946"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.63,
+         3.0,
+         0.7
+        ],
+        "size": [
+         0.22,
+         0.22,
+         0.18
+        ],
+        "color": "#e63946"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.45,
+         2.88,
+         0.7
+        ],
+        "size": [
+         0.2,
+         0.2,
+         0.18
+        ],
+        "color": "#e63946",
+        "rotZ": 0.785
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.45,
+         3.05,
+         0.7
+        ],
+        "size": [
+         0.1,
+         0.1,
+         0.18
+        ],
+        "color": "#ff7b8a"
+       }
+      ]
+     },
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "cyl",
+        "pos": [
+         0.55,
+         2.7,
+         0.8
+        ],
+        "size": [
+         0.06,
+         1.2
+        ],
+        "color": "#3f8a3a",
+        "rotZ": -0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.75,
+         3.25,
+         0.8
+        ],
+        "size": [
+         0.22,
+         0.22,
+         0.22
+        ],
+        "color": "#d62828"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.75,
+         3.42,
+         0.8
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ff4b5c"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 45,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -8.0,
+        4.4,
+        3.5
+       ],
+       "target": [
+        -9.2,
+        4.0,
+        -1.0
+       ]
+      },
+      {
+       "f": 33,
+       "pos": [
+        -8.3,
+        4.4,
+        3.0
+       ],
+       "target": [
+        -9.2,
+        4.05,
+        -1.0
+       ],
+       "ease": "easeOutQuad"
+      }
+     ]
+    }
+   },
+   {
+    "id": "s20_pullback_hold",
+    "frames": 58,
+    "set": "tabletPlaza",
+    "look": "DUSK_MAGENTA",
+    "shadow": {
+     "focus": [
+      -8,
+      0,
+      -10
+     ],
+     "extent": 70
+    },
+    "actors": [
+     {
+      "character": "boy",
+      "pos": [
+       -8.8,
+       -1.0
+      ],
+      "yaw": -95,
+      "faces": [
+       {
+        "f": 0,
+        "v": "dotSmile"
+       },
+       {
+        "f": 30,
+        "v": "bigHappy"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "reachForward",
+        "at": -20
+       }
+      ]
+     },
+     {
+      "character": "girl",
+      "pos": [
+       -9.7,
+       -1.0
+      ],
+      "yaw": 85,
+      "faces": [
+       {
+        "f": 0,
+        "v": "happyArcs"
+       },
+       {
+        "f": 30,
+        "v": "bigHappy"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "reachForward",
+        "at": -20
+       }
+      ]
+     }
+    ],
+    "vfx": [
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         -0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": 0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.28,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.28,
+         0.18,
+         0.1
+        ],
+        "color": "#f5f5f5",
+        "rotZ": -0.35
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.0,
+         5.55,
+         0.05
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ffffff"
+       }
+      ]
+     },
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "box",
+        "pos": [
+         0.27,
+         3.0,
+         0.7
+        ],
+        "size": [
+         0.22,
+         0.22,
+         0.18
+        ],
+        "color": "#e63946"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.63,
+         3.0,
+         0.7
+        ],
+        "size": [
+         0.22,
+         0.22,
+         0.18
+        ],
+        "color": "#e63946"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.45,
+         2.88,
+         0.7
+        ],
+        "size": [
+         0.2,
+         0.2,
+         0.18
+        ],
+        "color": "#e63946",
+        "rotZ": 0.785
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.45,
+         3.05,
+         0.7
+        ],
+        "size": [
+         0.1,
+         0.1,
+         0.18
+        ],
+        "color": "#ff7b8a"
+       }
+      ]
+     },
+     {
+      "type": "props",
+      "follow": 1,
+      "lag": 0,
+      "items": [
+       {
+        "shape": "cyl",
+        "pos": [
+         0.55,
+         2.7,
+         0.8
+        ],
+        "size": [
+         0.06,
+         1.2
+        ],
+        "color": "#3f8a3a",
+        "rotZ": -0.4
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.75,
+         3.25,
+         0.8
+        ],
+        "size": [
+         0.22,
+         0.22,
+         0.22
+        ],
+        "color": "#d62828"
+       },
+       {
+        "shape": "box",
+        "pos": [
+         0.75,
+         3.42,
+         0.8
+        ],
+        "size": [
+         0.12,
+         0.12,
+         0.12
+        ],
+        "color": "#ff4b5c"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 45,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -7.0,
+        4.6,
+        6.0
+       ],
+       "target": [
+        -9.2,
+        3.8,
+        -1.5
+       ]
+      },
+      {
+       "f": 40,
+       "pos": [
+        -4.5,
+        6.0,
+        16.0
+       ],
+       "target": [
+        -8.5,
+        3.2,
+        -3.0
+       ],
+       "ease": "easeOutQuad"
+      },
+      {
+       "f": 58,
+       "pos": [
+        -4.2,
+        6.2,
+        16.8
+       ],
+       "target": [
+        -8.5,
+        3.2,
+        -3.0
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "cast": {
+   "boy": {
+    "skin": "#d8b08a",
+    "hair": {
+     "style": "spikyTop",
+     "color": "#1a1a1a"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "varsity",
+      "color": "#1f1f1f",
+      "strip": "#f5f5f5",
+      "trim": "#f0f0f0"
+     },
+     "sleeves": {
+      "color": "#1f1f1f",
+      "length": 1,
+      "cuff": "#f0f0f0"
+     },
+     "legs": {
+      "color": "#2a2a2a",
+      "shoes": "#f2f2f2"
+     }
+    }
+   },
+   "girl": {
+    "skin": "#e8c39a",
+    "hair": {
+     "style": "long",
+     "color": "#1a1418"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#f5f5f5"
+     },
+     "sleeves": {
+      "color": "#1f1f1f",
+      "length": 1,
+      "cuff": "#f0f0f0"
+     },
+     "legs": {
+      "color": "#1f1f1f",
+      "shoes": "#f2f2f2"
+     }
+    }
+   }
+  }
+ },
+ "captions": [],
+ "audio": "audio/rose-plaza.wav"
+}

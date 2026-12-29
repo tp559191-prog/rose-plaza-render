@@ -1,0 +1,22 @@
+name: Render Rose Plaza
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Install Chrome deps
+        run: npx remotion browser ensure
+      - name: Render
+        run: npx remotion render src/index.ts Final out/rose-plaza.mp4 --props=projects/rose-plaza/final.json --gl=angle --crf=18 --concurrency=2 --timeout=180000 --log=verbose
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rose-plaza-mp4
+          path: out/rose-plaza.mp4
