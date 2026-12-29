@@ -1,349 +1,509 @@
-import json, math, os
-# 18.837333s music, 30fps = 565 frames. No captions/text.
-FPS=30
-DUR=18.837333
-TOTAL=round(DUR*FPS) # 565
+"""Generate the animated 20-shot 'Rose by the Plaza' choreography.
 
-# shot boundaries (seconds) chosen from audio energy peaks
-bounds=[0.0,0.8,1.9,2.6,3.4,4.4,5.4,6.0,7.0,7.8,8.8,9.8,10.5,11.2,12.2,13.3,14.2,15.2,15.8,16.9,DUR]
-frames=[round(b*FPS) for b in bounds]
-# ensure last is TOTAL and monotonic
-frames[-1]=TOTAL
-for i in range(1,len(frames)):
-    if frames[i] <= frames[i-1]: frames[i]=frames[i-1]+1
-frames[-1]=TOTAL
+Continuous world-space motion for both characters across all cuts, expressive
+clips layered on every actor in every frame, and sweeping multi-angle cameras.
+No captions or on-screen text.
+"""
+import json, math
 
-def L(i): return frames[i+1]-frames[i] # length of shot i (0-based)
+FPS = 30
+DUR = 18.837333
+TOTAL = round(DUR * FPS)  # 565 frames
 
-# helpers
-def shot(id,set,look,actors,camera,vfx=None,shadow=None,setParams=None,lookOverrides=None,motionBlur="auto"):
-    s={"id":id,"frames":L(idx[id]),"set":set,"look":look,"actors":actors,"camera":camera}
-    if setParams: s["setParams"]=setParams
-    if lookOverrides: s["lookOverrides"]=lookOverrides
-    if shadow: s["shadow"]=shadow
-    if vfx: s["vfx"]=vfx
-    s["motionBlur"]=motionBlur
-    return s
+# Musical accent boundaries (seconds)
+BOUNDS = [0.0, 0.8, 1.9, 2.6, 3.4, 4.4, 5.4, 6.0, 7.0, 7.8, 8.8, 9.8,
+          10.5, 11.2, 12.2, 13.3, 14.2, 15.2, 15.8, 16.9, DUR]
+FRAMES = [round(b * FPS) for b in BOUNDS]
+FRAMES[-1] = TOTAL
+for i in range(1, len(FRAMES)):
+    if FRAMES[i] <= FRAMES[i - 1]:
+        FRAMES[i] = FRAMES[i - 1] + 1
+FRAMES[-1] = TOTAL
 
-# positions on tabletPlaza. Wall at z=-29. Open area around z=-2 to 6.
-# boy enters from right (+x) walking left. girl stands near left side.
-BOY_START=[8, -1]
-BOY_MID=[2.5,-1]
-BOY_NEAR=[0.8,-1]
-GIRL_POS=[-1.2,-1.2]
-GIRL_POS2=[-1.0,-1.0]
-CENTER=[-0.2,-1.1]
 
-# face helpers
-F=lambda f,v: {"f":f,"v":v}
+def length(i):
+    return FRAMES[i + 1] - FRAMES[i]
 
-# clips helpers
-C=lambda clip,at:{"clip":clip,"at":at}
 
-# camera helpers
-def cam(keys,fov=47,shake=None):
-    c={"fov":fov,"keys":keys}
-    if shake: c["shake"]=shake
+def lerp(a, b, u):
+    return [round(x + (y - x) * u, 3) for x, y in zip(a, b)]
+
+
+def pos_at(t, table):
+    """Continuous piecewise-linear character position at time t (seconds)."""
+    if t <= table[0][0]:
+        return table[0][1]
+    for i in range(1, len(table)):
+        t0, p0 = table[i - 1]
+        t1, p1 = table[i]
+        if t <= t1:
+            return lerp(p0, p1, (t - t0) / (t1 - t0))
+    return table[-1][1]
+
+
+# --- continuous character trajectories -------------------------------------
+BOY_TRACK = [
+    (0.0, [9.0, -0.5]), (1.9, [5.4, -0.6]), (3.4, [3.4, -0.7]),
+    (4.4, [2.9, -0.8]), (6.0, [2.9, -0.8]), (7.0, [1.0, -0.9]),
+    (7.8, [0.9, -0.9]), (10.5, [0.75, -1.0]), (11.2, [0.5, -1.7]),
+    (15.8, [-9.0, -1.7]), (18.84, [-10.2, -1.7]),
+]
+GIRL_TRACK = [
+    (0.0, [-1.4, -1.2]), (3.4, [-1.3, -1.2]), (5.4, [-1.1, -1.15]),
+    (7.0, [-0.95, -1.1]), (8.8, [-0.9, -1.05]), (10.5, [-0.8, -1.0]),
+    (11.2, [0.5, -0.8]), (15.8, [-9.0, -0.8]), (18.84, [-10.2, -0.8]),
+]
+
+
+def global_frame(f):
+    """Convert a frame local to the shot currently being built into an absolute frame."""
+    return FRAMES[len(shots)] + f
+
+
+def boy(f):
+    return pos_at(BOUNDS[0] + global_frame(f) / FPS, BOY_TRACK)
+
+
+def girl(f):
+    return pos_at(BOUNDS[0] + global_frame(f) / FPS, GIRL_TRACK)
+
+
+# --- shorthand --------------------------------------------------------------
+F = lambda f, v: {"f": f, "v": v}
+C = lambda clip, at=0: {"clip": clip, "at": at}
+YK = lambda *pairs: [{"f": f, "v": v, "ease": e} for f, v, e in pairs]
+
+
+def orbit(target, radius, az_deg, height):
+    """Camera position on an arc around target: az 0 = +Z front, +90 = +X right."""
+    a = math.radians(az_deg)
+    return [round(target[0] + radius * math.sin(a), 2), round(height, 2),
+            round(target[2] + radius * math.cos(a), 2)]
+
+
+def mid(f, y=3.8):
+    b, g = boy(f), girl(f)
+    return [round((b[0] + g[0]) / 2, 2), y, round((b[1] + g[1]) / 2, 2)]
+
+
+def cam(keys, fov=47, roll=None, shake=None):
+    c = {"fov": fov, "keys": keys}
+    if roll is not None:
+        c["roll"] = roll
+    if shake:
+        c["shake"] = shake
     return c
-K=lambda f,pos,target,ease="linear": ({"f":f,"pos":pos,"target":target} if ease=="linear" else {"f":f,"pos":pos,"target":target,"ease":ease})
 
-# common vfx: girl's white bow (two small white boxes) above her head
-def bow(follow, y=5.55):
-    # follow actor index; placed above head. actor height ~5.2, head top ~5.2
-    return {"type":"props","follow":follow,"lag":0,"items":[
-        {"shape":"box","pos":[-0.28,y,0.05],"size":[0.28,0.18,0.10],"color":"#f5f5f5","rotZ":0.35},
-        {"shape":"box","pos":[0.28,y,0.05],"size":[0.28,0.18,0.10],"color":"#f5f5f5","rotZ":-0.35},
-        {"shape":"box","pos":[0.0,y,0.05],"size":[0.12,0.12,0.12],"color":"#ffffff"},
+
+def K(f, target, radius, az, height, ease="linear"):
+    k = {"f": f, "pos": orbit(target, radius, az, height), "target": target}
+    if ease != "linear":
+        k["ease"] = ease
+    return k
+
+
+def bow():
+    """White bow above the girl's head; follows her through every shot."""
+    return {"type": "props", "follow": 1, "lag": 0, "items": [
+        {"shape": "box", "pos": [-0.28, 5.55, 0.05], "size": [0.28, 0.18, 0.10], "color": "#f5f5f5", "rotZ": 0.35},
+        {"shape": "box", "pos": [0.28, 5.55, 0.05], "size": [0.28, 0.18, 0.10], "color": "#f5f5f5", "rotZ": -0.35},
+        {"shape": "box", "pos": [0.0, 5.55, 0.05], "size": [0.12, 0.12, 0.12], "color": "#ffffff"},
     ]}
 
-def rose(follow, side=1, y=3.2, zoff=0.9):
-    # red bud + green stem held in front
-    x = 0.65*side
-    return {"type":"props","follow":follow,"lag":0,"items":[
-        {"shape":"cyl","pos":[x,2.6,zoff],"size":[0.06,1.4],"color":"#3f8a3a"},
-        {"shape":"box","pos":[x,3.35,zoff],"size":[0.22,0.22,0.22],"color":"#d62828"},
-        {"shape":"box","pos":[x,3.52,zoff],"size":[0.12,0.12,0.12],"color":"#ff4b5c"},
-    ]}
 
-def linked_heart(follow, y=3.1, zoff=0.75):
-    # two red blocks + connector, between the two characters
-    return {"type":"props","follow":follow,"lag":0,"items":[
-        {"shape":"box","pos":[-0.18,y,zoff],"size":[0.22,0.22,0.18],"color":"#e63946"},
-        {"shape":"box","pos":[0.18,y,zoff],"size":[0.22,0.22,0.18],"color":"#e63946"},
-        {"shape":"box","pos":[0.0,y-0.12,zoff],"size":[0.20,0.20,0.18],"color":"#e63946","rotZ":0.785},
-        {"shape":"box","pos":[0.0,y+0.05,zoff],"size":[0.10,0.10,0.18],"color":"#ff7b8a"},
-    ]}
+def petals(t0):
+    """Continuous drifting rose petals across all shots."""
+    return {"type": "petals", "count": 85, "box": [36, 13, 24], "centre": [0, 5, -3],
+            "size": 0.22, "fixedSeed": 7, "tOffset": round(t0 * FPS),
+            "color": "#ffb3c6", "color2": "#ffe3eb", "wind": [0.85, 0.2]}
 
-# We'll build shots in order and record ids for length lookup
-shots=[]
-idx={}
-def add(s):
-    idx[s['id']]=len(shots)
-    # temporarily set frames 0, fix after
+
+def heart():
+    """Pulsing blocky heart tied to the two characters' linked hands."""
+    return {"type": "linkHeart", "between": [0, 1], "hands": ["L", "R"], "pulse": 0.09}
+
+
+def actor(character, pos, yaw=0, yaw_keys=None, clips=None, faces=None,
+          path=None, look=None, prop=None, prop_hand=None):
+    a = {"character": character, "pos": pos, "yaw": yaw,
+         "clips": clips if clips is not None else [C("idleBreathe", -100)],
+         "faces": faces or [F(0, "bigHappy")]}
+    if yaw_keys:
+        a["yawKeys"] = yaw_keys
+    if path:
+        a["path"] = path
+    if look:
+        a["look"] = look
+    if prop:
+        a["prop"] = prop
+    if prop_hand:
+        a["propHand"] = prop_hand
+    return a
+
+
+def walk_path(fn, s, e):
+    """Linear path across this shot, sampled from the continuous track."""
+    return [{"f": s, "pos": fn(s)}, {"f": e, "pos": fn(e)}]
+
+
+shots = []
+
+def add(sid, look, actors, camera, vfx=None, t0=0.0, shadow_focus=None,
+        shadow_extent=40, set_params=None, motion_blur="auto"):
+    i = len(shots)
+    n = length(i)
+    s = {
+        "id": sid, "frames": n, "set": "tabletPlaza", "look": look,
+        "actors": actors, "camera": camera,
+        "shadow": {"focus": shadow_focus if shadow_focus else mid(round(n / 2)), "extent": shadow_extent},
+        "vfx": [bow(), petals(t0)] + (vfx or []),
+        "motionBlur": motion_blur,
+    }
+    if set_params:
+        s["setParams"] = set_params
     shots.append(s)
 
-# S01 0.00-0.80 establish
-add({"id":"s01_establish","frames":0,"set":"tabletPlaza","look":"DAY_SUN",
- "shadow":{"focus":[0,0,-8],"extent":50},
- "actors":[
-   {"character":"boy","pos":[10, -1],"yaw":-90,"faces":[F(0,"neutralTalk")],"clips":[C("walk",-100)],"path":[{"f":0,"pos":[10,-1]},{"f":24,"pos":[9.2,-1]}]},
-   {"character":"girl","pos":GIRL_POS,"yaw":35,"faces":[F(0,"happyArcs")]}
- ],
- "vfx":[bow(1)],
- "camera":cam([K(0,[0,5.2,18],[0,3.2,-6]),K(24,[-0.5,5.0,15],[0,3.3,-6],"easeOutQuad")],45)
-})
 
-# S02 0.80-1.90 boy enters walking
-add({"id":"s02_boy_enters","frames":0,"set":"tabletPlaza","look":"DAY_SUN",
- "shadow":{"focus":[2,0,-6],"extent":50},
- "actors":[
-   {"character":"boy","pos":[8.5,-1],"yaw":-90,"faces":[F(0,"neutralTalk"),F(18,"bigHappy")],"clips":[C("walk",-100)],
-    "path":[{"f":0,"pos":[8.5,-1]},{"f":33,"pos":[4.8,-1]}],"look":[0.02,-0.01]},
-   {"character":"girl","pos":GIRL_POS,"yaw":35,"faces":[F(0,"happyArcs")]}
- ],
- "vfx":[bow(1)],
- "camera":cam([K(0,[6.5,4.3,8.5],[5.5,3.7,-1]),K(33,[5.2,4.2,7.5],[4.5,3.8,-1],"easeOutQuad")],47)
-})
+# ---------------------------------------------------------------------------
+# S01 0.00-0.80  Establishing crane sweep: boy enters from the right
+# ---------------------------------------------------------------------------
+n = length(0)
+add("s01_establish", "DAY_SUN", [
+    actor("boy", boy(0), yaw=-90,
+          yaw_keys=YK((0, -90, "sine"), (n, -84, "sine")),
+          clips=[C("idleBreathe", -100), C("walkNatural", -100)],
+          faces=[F(0, "bigHappy"), F(14, "smug")], path=walk_path(boy, 0, n)),
+    actor("girl", girl(0), yaw=35,
+          yaw_keys=YK((0, 35, "sine"), (n, 58, "sine")),
+          clips=[C("idleBreathe", -100), C("headTurnRight", 6)],
+          faces=[F(0, "happyArcs"), F(14, "dotSmile")]),
+], cam([
+    K(0, [1.0, 3.4, -1.0], 16, -15, 6.8, "easeInOutSine"),
+    K(n, [2.6, 3.6, -0.9], 11.5, 28, 4.2, "easeOutQuad"),
+], 45), t0=BOUNDS[0], shadow_focus=[2, 0, -4], shadow_extent=55)
 
-# S03 1.90-2.60 boy stroll
-add({"id":"s03_boy_stroll","frames":0,"set":"tabletPlaza","look":"DAY_SUN",
- "shadow":{"focus":[2,0,-6],"extent":45},
- "actors":[
-   {"character":"boy","pos":[4.8,-1],"yaw":-90,"faces":[F(0,"bigHappy"),F(10,"smug")],"clips":[C("walk",-100),C("shrugOut",8)],
-    "path":[{"f":0,"pos":[4.8,-1]},{"f":21,"pos":[3.2,-1]}]},
-   {"character":"girl","pos":GIRL_POS,"yaw":35,"faces":[F(0,"happyArcs")]}
- ],
- "vfx":[bow(1)],
- "camera":cam([K(0,[4.8,4.1,6.5],[3.8,3.8,-1]),K(21,[4.2,4.1,5.8],[3.3,3.8,-1],"linear")],47)
-})
+# S02 0.80-1.90  Low hero tracking dolly alongside the walking boy
+n = length(1)
+add("s02_boy_hero", "DAY_SUN", [
+    actor("boy", boy(0), yaw=-88,
+          yaw_keys=YK((0, -88, "sine"), (n, -78, "sine")),
+          clips=[C("idleBreathe", -100), C("walkNatural", -100), C("nodSoft", 10)],
+          faces=[F(0, "smug"), F(16, "bigHappy")], path=walk_path(boy, 0, n),
+          look=[-0.02, 0.0]),
+    actor("girl", girl(0), yaw=58,
+          yaw_keys=YK((0, 58, "sine"), (n, 82, "sine")),
+          clips=[C("idleBreathe", -100), C("headTurnLeft", 8)],
+          faces=[F(0, "happyArcs")]),
+], cam([
+    K(0, boy(0)[0:1] + [3.8, boy(0)[1]], 5.6, 62, 2.6, "easeInOutSine"),
+    K(n, [4.8, 3.7, -0.6], 6.4, 15, 3.6, "easeOutQuad"),
+], 44, roll=-3), t0=BOUNDS[1], shadow_focus=[4, 0, -4], shadow_extent=40)
 
-# S04 2.60-3.40 boy notices
-add({"id":"s04_boy_notices","frames":0,"set":"tabletPlaza","look":"DAY_SUN",
- "shadow":{"focus":[2,0,-4],"extent":35},
- "actors":[
-   {"character":"boy","pos":[3.0,-1],"yaw":-95,"faces":[F(0,"neutralTalk"),F(8,"worried"),F(16,"bigHappy")],"clips":[C("handUpQuick",14)],
-    "look":[-0.04,0.0]},
-   {"character":"girl","pos":GIRL_POS,"yaw":35,"faces":[F(0,"happyArcs")]}
- ],
- "vfx":[bow(1)],
- "camera":cam([K(0,[4.8,4.7,3.5],[3.0,4.3,-1]),K(24,[4.5,4.7,3.0],[3.0,4.35,-1],"easeOutQuad")],43)
-})
+# S03 1.90-2.60  Whip pan from boy waving to the girl
+n = length(2)
+add("s03_whip_to_girl", "DAY_SUN", [
+    actor("boy", boy(0), yaw=-80,
+          yaw_keys=YK((0, -80, "sine"), (n, -92, "sine")),
+          clips=[C("idleBreathe", -100), C("walkNatural", -100), C("waveHello", 2)],
+          faces=[F(0, "bigHappy")], path=walk_path(boy, 0, n)),
+    actor("girl", girl(0), yaw=82,
+          yaw_keys=YK((0, 82, "sine"), (n, 94, "sine")),
+          clips=[C("idleBreathe", -100), C("nodSoft", 10)],
+          faces=[F(0, "bigHappy"), F(12, "dotSmile")]),
+], cam([
+    K(0, [5.0, 3.8, -0.6], 6.8, 25, 4.2, "snap"),
+    K(10, [-1.0, 3.9, -1.2], 5.8, -12, 4.1, "easeOutQuad"),
+    K(n, [-1.2, 4.0, -1.2], 5.2, -25, 4.4, "linear"),
+], 47, shake=[{"f0": 7, "f1": 13, "ampDeg": [1.6, 0.9], "decay": 0.86}]),
+    t0=BOUNDS[2], shadow_focus=[0, 0, -4], shadow_extent=50)
 
-# S05 3.40-4.40 girl reveal
-add({"id":"s05_girl_reveal","frames":0,"set":"tabletPlaza","look":"DAY_SUN",
- "shadow":{"focus":[-1,0,-6],"extent":40},
- "actors":[
-   {"character":"boy","pos":[2.8,-1],"yaw":-100,"faces":[F(0,"bigHappy")]},
-   {"character":"girl","pos":GIRL_POS,"yaw":25,"faces":[F(0,"happyArcs"),F(15,"bigHappy")],"clips":[C("shrugOut",10)]}
- ],
- "vfx":[bow(1)],
- "camera":cam([K(-1,[1.5,4.4,8.5],[-0.8,3.8,-1.2]),K(4,[ -0.2,4.3,5.5],[-1.0,3.9,-1.2],"easeOutCubic"),K(30,[-0.5,4.2,4.8],[-1.0,3.95,-1.2],"linear")],46)
-})
+# S04 2.60-3.40  Girl's shy reaction, tight arc
+n = length(3)
+add("s04_girl_shy", "DAY_SUN", [
+    actor("boy", boy(0), yaw=-92,
+          yaw_keys=YK((0, -92, "sine"), (n, -98, "sine")),
+          clips=[C("idleBreathe", -100), C("walkNatural", -100)],
+          faces=[F(0, "bigHappy")], path=walk_path(boy, 0, n)),
+    actor("girl", girl(0), yaw=94,
+          yaw_keys=YK((0, 94, "sine"), (n, 102, "sine")),
+          clips=[C("idleBreathe", -100), C("shyTilt", 2), C("nodSoft", 14)],
+          faces=[F(0, "dotSmile"), F(12, "bigHappy")], look=[0.02, 0.0]),
+], cam([
+    K(0, [-1.2, 4.0, -1.2], 4.5, -38, 4.6, "easeInOutSine"),
+    K(n, [-1.1, 4.1, -1.2], 4.0, 22, 4.0, "linear"),
+], 44, roll=-4), t0=BOUNDS[3], shadow_focus=[-1, 0, -4], shadow_extent=32)
 
-# S06 4.40-5.40 girl turns
-add({"id":"s06_girl_turns","frames":0,"set":"tabletPlaza","look":"DAY_SUN",
- "shadow":{"focus":[-1,0,-5],"extent":35},
- "actors":[
-   {"character":"boy","pos":[2.6,-1],"yaw":-105,"faces":[F(0,"bigHappy")]},
-   {"character":"girl","pos":GIRL_POS,"yaw":60,"faces":[F(0,"bigHappy"),F(18,"dotSmile")],"clips":[C("handUpQuick",6)],"look":[0.04,0.0]}
- ],
- "vfx":[bow(1)],
- "camera":cam([K(0,[-0.2,4.5,4.2],[-1.1,4.1,-1.2]),K(30,[-0.5,4.5,3.6],[-1.1,4.15,-1.2],"linear")],44)
-})
+# S05 3.40-4.40  Over-the-shoulder push toward the girl waving
+n = length(4)
+add("s05_ots_wave", "DAY_SUN", [
+    actor("boy", boy(0), yaw=-98,
+          yaw_keys=YK((0, -98, "sine"), (n, -103, "sine")),
+          clips=[C("idleBreathe", -100), C("walkNatural", -100), C("leanIn", 14)],
+          faces=[F(0, "smug"), F(12, "bigHappy")], path=walk_path(boy, 0, n),
+          look=[-0.02, 0.0]),
+    actor("girl", girl(0), yaw=102,
+          yaw_keys=YK((0, 102, "sine"), (n, 96, "sine")),
+          clips=[C("idleBreathe", -100), C("waveHello", 4)],
+          faces=[F(0, "bigHappy"), F(18, "laugh")]),
+], cam([
+    K(0, [-0.8, 4.0, -1.1], 9.5, 42, 4.6, "easeInOutSine"),
+    K(n, [0.4, 3.9, -1.0], 6.2, 8, 4.1, "easeOutQuad"),
+], 46), t0=BOUNDS[4], shadow_focus=[0, 0, -4], shadow_extent=38)
 
-# S07 5.40-6.00 eye contact boy (OTS style)
-add({"id":"s07_eye_boy","frames":0,"set":"tabletPlaza","look":"DAY_SUN",
- "shadow":{"focus":[1,0,-4],"extent":35},
- "actors":[
-   {"character":"boy","pos":[2.4,-0.9],"yaw":-110,"faces":[F(0,"bigHappy"),F(10,"smug")],"look":[-0.04,-0.01]},
-   {"character":"girl","pos":GIRL_POS,"yaw":70,"faces":[F(0,"dotSmile")]}
- ],
- "vfx":[bow(1)],
- "camera":cam([K(0,[-0.2,4.4,2.8],[2.2,4.0,-0.9]),K(18,[-0.4,4.4,2.4],[2.2,4.05,-0.9],"linear")],46)
-})
+# S06 4.40-5.40  Girl turns & laughs, sweeping two-shot orbit
+n = length(5)
+add("s06_girl_turns", "DAY_SUN", [
+    actor("boy", boy(0), yaw=-103,
+          yaw_keys=YK((0, -103, "sine"), (n, -100, "sine")),
+          clips=[C("idleBreathe", -100), C("leanIn", 10), C("nodSoft", 20)],
+          faces=[F(0, "bigHappy"), F(16, "dotSmile")]),
+    actor("girl", girl(0), yaw=96,
+          yaw_keys=YK((0, 96, "sine"), (12, 70, "sine"), (n, 105, "sine")),
+          clips=[C("idleBreathe", -100), C("laughBounce", 6)],
+          faces=[F(0, "laugh"), F(18, "bigHappy")]),
+], cam([
+    K(0, [0.9, 3.8, -1.0], 7.8, -22, 4.8, "easeInOutQuad"),
+    K(n, [0.8, 3.8, -1.0], 6.0, 38, 3.3, "linear"),
+], 47), t0=BOUNDS[5], shadow_focus=[0, 0, -4], shadow_extent=36)
 
-# S08 6.00-7.00 eye contact girl
-add({"id":"s08_eye_girl","frames":0,"set":"tabletPlaza","look":"DAY_SUN",
- "shadow":{"focus":[0,0,-4],"extent":30},
- "actors":[
-   {"character":"boy","pos":[2.2,-0.9],"yaw":-115,"faces":[F(0,"bigHappy")]},
-   {"character":"girl","pos":GIRL_POS,"yaw":75,"faces":[F(0,"dotSmile"),F(12,"bigHappy"),F(24,"happyArcs")],"look":[0.04,0.0]}
- ],
- "vfx":[bow(1)],
- "camera":cam([K(0,[1.2,4.6,2.6],[-1.0,4.2,-1.1]),K(30,[0.9,4.6,2.2],[-1.0,4.25,-1.1],"easeOutQuad")],44)
-})
+# S07 5.40-6.00  Quick eye-contact push on the boy
+n = length(6)
+add("s07_eye_boy", "DAY_SUN", [
+    actor("boy", boy(0), yaw=-100,
+          yaw_keys=YK((0, -100, "sine"), (n, -106, "sine")),
+          clips=[C("idleBreathe", -100), C("nodSoft", 2), C("headTurnLeft", 8)],
+          faces=[F(0, "smug"), F(8, "bigHappy")], path=walk_path(boy, 0, n),
+          look=[-0.03, 0.0]),
+    actor("girl", girl(0), yaw=105,
+          clips=[C("idleBreathe", -100), C("shyTilt", 4)],
+          faces=[F(0, "dotSmile")]),
+], cam([
+    K(0, [2.8, 4.1, -0.8], 6.8, 30, 4.0, "snap"),
+    K(n, [2.7, 4.2, -0.8], 3.8, 62, 4.6, "easeOutQuad"),
+], 44, roll=5), t0=BOUNDS[6], shadow_focus=[2, 0, -4], shadow_extent=30)
 
-# S09 7.00-7.80 boy approaches
-add({"id":"s09_approach","frames":0,"set":"tabletPlaza","look":"DAY_SUN",
- "shadow":{"focus":[0,0,-5],"extent":40},
- "actors":[
-   {"character":"boy","pos":[2.2,-0.9],"yaw":-110,"faces":[F(0,"bigHappy")],"clips":[C("walk",-100)],
-    "path":[{"f":0,"pos":[2.2,-0.9]},{"f":24,"pos":[0.8,-1.0]}]},
-   {"character":"girl","pos":GIRL_POS,"yaw":80,"faces":[F(0,"happyArcs"),F(12,"bigHappy")]}
- ],
- "vfx":[bow(1)],
- "camera":cam([K(0,[2.0,4.2,6.0],[0.8,3.7,-1.0]),K(24,[1.4,4.2,5.2],[0.2,3.8,-1.0],"linear")],47)
-})
+# S08 6.00-7.00  Boy strides in; low sweeping dolly on the music peak
+n = length(7)
+add("s08_approach", "DAY_SUN", [
+    actor("boy", boy(0), yaw=-106,
+          yaw_keys=YK((0, -106, "sine"), (n, -100, "sine")),
+          clips=[C("idleBreathe", -100), C("walkBrisk", -100), C("drawRose", 16)],
+          faces=[F(0, "bigHappy")], path=walk_path(boy, 0, n), prop="rose"),
+    actor("girl", girl(0), yaw=105,
+          yaw_keys=YK((0, 105, "sine"), (n, 96, "sine")),
+          clips=[C("idleBreathe", -100), C("leanIn", 6), C("headTurnLeft", 16)],
+          faces=[F(0, "bigHappy"), F(20, "happyArcs")]),
+], cam([
+    K(0, [1.9, 3.7, -1.0], 7.2, 72, 2.8, "easeInOutSine"),
+    K(n, [0.0, 3.8, -1.0], 4.8, 10, 4.4, "linear"),
+], 46, shake=[{"f0": 0, "f1": 7, "ampDeg": [1.2, 0.6], "decay": 0.84}]),
+    t0=BOUNDS[7], shadow_focus=[0, 0, -4], shadow_extent=42)
 
-# S10 7.80-8.80 rose reveal
-add({"id":"s10_rose_reveal","frames":0,"set":"tabletPlaza","look":"DAY_SUN",
- "shadow":{"focus":[0,0,-4],"extent":30},
- "actors":[
-   {"character":"boy","pos":[0.8,-1.0],"yaw":-115,"faces":[F(0,"smug"),F(10,"bigHappy")],"clips":[C("presentPlate",4),C("reachForward",18)]},
-   {"character":"girl","pos":GIRL_POS,"yaw":85,"faces":[F(0,"bigHappy")]}
- ],
- "vfx":[bow(1), rose(0, side=-1, y=3.2, zoff=0.85)],
- "camera":cam([K(-1,[2.8,4.5,4.5],[0.9,3.9,-1.0]),K(4,[2.2,4.5,3.2],[0.9,4.0,-1.0],"easeOutCubic"),K(30,[1.9,4.5,2.8],[0.9,4.05,-1.0],"linear")],44)
-})
+# S09 7.00-7.80  Girl's close-up as the boy stops and prepares the rose
+n = length(8)
+add("s09_girl_close", "DAY_SUN", [
+    actor("boy", boy(0), yaw=-100,
+          clips=[C("idleBreathe", -100), C("walkBrisk", -100), C("drawRose", 6)],
+          faces=[F(0, "smug"), F(10, "bigHappy")], path=walk_path(boy, 0, n), prop="rose"),
+    actor("girl", girl(0), yaw=96,
+          yaw_keys=YK((0, 96, "sine"), (n, 102, "sine")),
+          clips=[C("idleBreathe", -100), C("shyTilt", 2), C("nodSoft", 14)],
+          faces=[F(0, "dotSmile"), F(12, "bigHappy")], look=[0.03, 0.0]),
+], cam([
+    K(0, [-0.9, 4.1, -1.1], 4.9, 32, 4.6, "easeInOutQuad"),
+    K(n, [-0.9, 4.1, -1.1], 4.2, -18, 4.2, "linear"),
+], 43, roll=-3), t0=BOUNDS[8], shadow_focus=[-1, 0, -4], shadow_extent=30)
 
-# S11 8.80-9.80 rose offer two-shot
-add({"id":"s11_rose_offer","frames":0,"set":"tabletPlaza","look":"DAY_SUN",
- "shadow":{"focus":[0,0,-4],"extent":35},
- "actors":[
-   {"character":"boy","pos":[0.6,-1.0],"yaw":-110,"faces":[F(0,"bigHappy"),F(15,"dotSmile")],"clips":[C("reachForward",-20)]},
-   {"character":"girl","pos":GIRL_POS2,"yaw":95,"faces":[F(0,"bigHappy"),F(10,"laugh"),F(22,"bigHappy")],"clips":[C("handUpQuick",8)]}
- ],
- "vfx":[bow(1), {"type":"props","items":[
-        {"shape":"cyl","pos":[-0.2,2.7,-0.3],"size":[0.06,1.2],"color":"#3f8a3a","rotZ":0.8},
-        {"shape":"box","pos":[-0.55,3.25,-0.3],"size":[0.22,0.22,0.22],"color":"#d62828"},
-        {"shape":"box","pos":[-0.55,3.42,-0.3],"size":[0.12,0.12,0.12],"color":"#ff4b5c"},
-    ]}],
- "camera":cam([K(0,[0.2,4.3,5.0],[-0.2,3.9,-1.0]),K(30,[-0.1,4.3,4.3],[-0.2,3.95,-1.0],"linear")],47)
-})
+# S10 7.80-8.80  Rose reveal hero arc
+n = length(9)
+add("s10_rose_reveal", "DAY_SUN", [
+    actor("boy", boy(0), yaw=-100,
+          yaw_keys=YK((0, -100, "sine"), (n, -108, "sine")),
+          clips=[C("idleBreathe", -100), C("drawRose", -18), C("offerRose", 10)],
+          faces=[F(0, "bigHappy"), F(18, "dotSmile")], prop="rose"),
+    actor("girl", girl(0), yaw=102,
+          clips=[C("idleBreathe", -100), C("leanIn", 6), C("shyTilt", 16)],
+          faces=[F(0, "bigHappy"), F(16, "laugh")]),
+], cam([
+    K(0, [0.2, 3.6, -1.0], 4.6, 52, 2.7, "easeInOutSine"),
+    K(n, [0.1, 3.7, -1.0], 5.4, -26, 4.9, "linear"),
+], 45, roll=3), t0=BOUNDS[9], shadow_focus=[0, 0, -4], shadow_extent=30)
 
-# S12 9.80-10.50 girl accepts
-add({"id":"s12_accept","frames":0,"set":"tabletPlaza","look":"DAY_SUN",
- "shadow":{"focus":[-1,0,-4],"extent":30},
- "actors":[
-   {"character":"boy","pos":[0.6,-1.0],"yaw":-105,"faces":[F(0,"dotSmile"),F(10,"bigHappy")]},
-   {"character":"girl","pos":GIRL_POS2,"yaw":100,"faces":[F(0,"bigHappy"),F(8,"happyArcs"),F(16,"bigHappy")],"clips":[C("reachForward",4)],"look":[0.03,-0.01]}
- ],
- "vfx":[bow(1), {"type":"props","follow":1,"lag":0,"items":[
-        {"shape":"cyl","pos":[0.55,2.7,0.8],"size":[0.06,1.2],"color":"#3f8a3a","rotZ":-0.4},
-        {"shape":"box","pos":[0.75,3.25,0.8],"size":[0.22,0.22,0.22],"color":"#d62828"},
-        {"shape":"box","pos":[0.75,3.42,0.8],"size":[0.12,0.12,0.12],"color":"#ff4b5c"},
-    ]}],
- "camera":cam([K(0,[0.8,4.7,2.8],[-0.9,4.25,-1.0]),K(21,[0.6,4.7,2.4],[-0.9,4.3,-1.0],"easeOutQuad")],43)
-})
+# S11 8.80-9.80  Rose offer, orbit around the joined hands
+n = length(10)
+add("s11_rose_offer", "DAY_SUN", [
+    actor("boy", boy(0), yaw=-108,
+          yaw_keys=YK((0, -108, "sine"), (n, -102, "sine")),
+          clips=[C("idleBreathe", -100), C("offerRose", -10), C("leanIn", 14)],
+          faces=[F(0, "dotSmile"), F(14, "bigHappy")], path=walk_path(boy, 0, n), prop="rose"),
+    actor("girl", girl(0), yaw=98,
+          clips=[C("idleBreathe", -100), C("acceptRose", 6)],
+          faces=[F(0, "bigHappy"), F(14, "laugh")], path=walk_path(girl, 0, n)),
+], cam([
+    K(0, [0.0, 3.6, -1.0], 5.4, -30, 3.6, "easeInOutSine"),
+    K(n, [0.0, 3.7, -1.0], 4.6, 40, 4.5, "linear"),
+], 47, roll=4), t0=BOUNDS[10], shadow_focus=[0, 0, -4], shadow_extent=32)
 
-# S13 10.50-11.20 shy together
-add({"id":"s13_shy_together","frames":0,"set":"tabletPlaza","look":"DAY_SUN",
- "shadow":{"focus":[0,0,-4],"extent":35},
- "actors":[
-   {"character":"boy","pos":[0.3,-1.0],"yaw":-100,"faces":[F(0,"bigHappy"),F(12,"dotSmile")],"look":[-0.03,0.0]},
-   {"character":"girl","pos":[-0.6,-1.0],"yaw":95,"faces":[F(0,"dotSmile"),F(10,"bigHappy")],"look":[0.03,0.0]}
- ],
- "vfx":[bow(1), {"type":"props","follow":1,"lag":0,"items":[
-        {"shape":"cyl","pos":[0.55,2.7,0.8],"size":[0.06,1.2],"color":"#3f8a3a","rotZ":-0.4},
-        {"shape":"box","pos":[0.75,3.25,0.8],"size":[0.22,0.22,0.22],"color":"#d62828"},
-        {"shape":"box","pos":[0.75,3.42,0.8],"size":[0.12,0.12,0.12],"color":"#ff4b5c"},
-    ]}],
- "camera":cam([K(0,[-0.2,4.2,5.2],[-0.1,3.9,-1.0]),K(21,[-0.2,4.2,4.5],[-0.1,3.95,-1.0],"linear")],47)
-})
+# S12 9.80-10.50  Girl accepts & holds the rose
+n = length(11)
+add("s12_accept", "DAY_SUN", [
+    actor("boy", boy(0), yaw=-102,
+          clips=[C("idleBreathe", -100), C("nodSoft", 4)],
+          faces=[F(0, "bigHappy")], path=walk_path(boy, 0, n)),
+    actor("girl", girl(0), yaw=98,
+          yaw_keys=YK((0, 98, "sine"), (n, 90, "sine")),
+          clips=[C("idleBreathe", -100), C("acceptRose", -6), C("nodSoft", 10)],
+          faces=[F(0, "happyArcs"), F(10, "bigHappy")],
+          path=walk_path(girl, 0, n), prop="rose", prop_hand="R", look=[0.02, 0.0]),
+], cam([
+    K(0, [-0.8, 4.1, -1.0], 4.0, 18, 4.7, "sine"),
+    K(n, [-0.8, 4.1, -1.0], 3.6, -35, 4.0, "linear"),
+], 43, roll=-3), t0=BOUNDS[11], shadow_focus=[-1, 0, -4], shadow_extent=28)
 
-# S14 11.20-12.20 linked heart hold
-add({"id":"s14_linked_heart","frames":0,"set":"tabletPlaza","look":"DAY_SUN",
- "shadow":{"focus":[0,0,-4],"extent":30},
- "actors":[
-   {"character":"boy","pos":[0.25,-1.0],"yaw":-95,"faces":[F(0,"dotSmile"),F(15,"bigHappy")],"clips":[C("reachForward",-20)],"look":[-0.02,0.01]},
-   {"character":"girl","pos":[-0.55,-1.0],"yaw":90,"faces":[F(0,"bigHappy"),F(15,"happyArcs")],"clips":[C("reachForward",-20)],"look":[0.02,0.01]}
- ],
- "vfx":[bow(1), linked_heart(-1, y=3.0, zoff=0.6)],
- "camera":cam([K(0,[-0.1,3.8,3.2],[-0.15,3.5,-0.8]),K(30,[-0.1,3.7,2.8],[-0.15,3.45,-0.8],"easeOutQuad")],48)
-})
+# S13 10.50-11.20  Shy smile together, turning into the walk
+n = length(12)
+add("s13_turn_together", "DAY_SUN", [
+    actor("boy", boy(0), yaw=-102,
+          yaw_keys=YK((0, -102, "sine"), (n, -90, "sine")),
+          clips=[C("idleBreathe", -100), C("shyTilt", 0), C("nodSoft", 10)],
+          faces=[F(0, "bigHappy"), F(10, "dotSmile")], path=walk_path(boy, 0, n)),
+    actor("girl", girl(0), yaw=90,
+          yaw_keys=YK((0, 90, "easeInOutSine"), (n, -90, "easeInOutSine")),
+          clips=[C("idleBreathe", -100), C("shyTilt", 2)],
+          faces=[F(0, "dotSmile"), F(10, "bigHappy")],
+          path=walk_path(girl, 0, n), prop="rose", prop_hand="R"),
+], cam([
+    K(0, [0.2, 3.9, -1.2], 6.8, -25, 4.5, "snap"),
+    K(n, [0.2, 3.9, -1.2], 5.8, 58, 4.2, "easeOutQuad"),
+], 48, shake=[{"f0": 3, "f1": 9, "ampDeg": [1.3, 0.7], "decay": 0.85}]),
+    t0=BOUNDS[12], shadow_focus=[0, 0, -4], shadow_extent=35)
 
-# S15 12.20-13.30 walk together starts
-add({"id":"s15_walk_together","frames":0,"set":"tabletPlaza","look":"DAY_SUN",
- "shadow":{"focus":[-1,0,-5],"extent":45},
- "actors":[
-   {"character":"boy","pos":[0.25,-1.0],"yaw":-90,"faces":[F(0,"bigHappy")],"clips":[C("walk",-100),C("reachForward",-20)],
-    "path":[{"f":0,"pos":[0.25,-1.0]},{"f":33,"pos":[-2.8,-1.0]}]},
-   {"character":"girl","pos":[-0.65,-1.0],"yaw":-90,"faces":[F(0,"happyArcs"),F(16,"bigHappy")],"clips":[C("walk",-100),C("reachForward",-20)],
-    "path":[{"f":0,"pos":[-0.65,-1.0]},{"f":33,"pos":[-3.7,-1.0]}]}
- ],
- "vfx":[bow(1), linked_heart(1, y=3.0, zoff=0.7)],
- "camera":cam([K(0,[1.5,4.2,5.5],[-1.0,3.7,-1.0]),K(33,[0.2,4.2,4.8],[-2.5,3.7,-1.0],"linear")],47)
-})
+# S14 11.20-12.20  Hands link & heart appears: intimate low tracking shot
+n = length(13)
+add("s14_link_hands", "DAY_SUN", [
+    actor("boy", boy(0), yaw=-90,
+          clips=[C("idleBreathe", -100), C("walkLinkL", -100)],
+          faces=[F(0, "dotSmile"), F(16, "bigHappy")], path=walk_path(boy, 0, n)),
+    actor("girl", girl(0), yaw=-90,
+          clips=[C("idleBreathe", -100), C("walkLinkR", -100), C("laughBounce", 12)],
+          faces=[F(0, "bigHappy"), F(16, "happyArcs")],
+          path=walk_path(girl, 0, n), prop="rose", prop_hand="R"),
+], cam([
+    K(0, mid(0, 3.7), 5.6, 28, 3.0, "easeInOutSine"),
+    K(n, mid(n, 3.8), 4.8, -32, 4.6, "linear"),
+], 46, roll=5), vfx=[heart()], t0=BOUNDS[13], shadow_extent=38)
 
-# S16 13.30-14.20 walk together wide
-add({"id":"s16_walk_wide","frames":0,"set":"tabletPlaza","look":"DAY_SUN",
- "shadow":{"focus":[-3,0,-8],"extent":60},
- "actors":[
-   {"character":"boy","pos":[-2.8,-1.0],"yaw":-90,"faces":[F(0,"bigHappy")],"clips":[C("walk",-100),C("reachForward",-20)],
-    "path":[{"f":0,"pos":[-2.8,-1.0]},{"f":27,"pos":[-5.2,-1.0]}]},
-   {"character":"girl","pos":[-3.7,-1.0],"yaw":-90,"faces":[F(0,"bigHappy")],"clips":[C("walk",-100),C("reachForward",-20)],
-    "path":[{"f":0,"pos":[-3.7,-1.0]},{"f":27,"pos":[-6.1,-1.0]}]}
- ],
- "vfx":[bow(1), linked_heart(1, y=3.0, zoff=0.7)],
- "camera":cam([K(0,[0.5,5.0,12.0],[-3.5,3.2,-2.0]),K(27,[-1.5,4.8,10.5],[-4.8,3.2,-2.0],"linear")],46)
-})
+# S15 12.20-13.30  Walking together: front tracking arc
+n = length(14)
+add("s15_walk_front", "DAY_SUN", [
+    actor("boy", boy(0), yaw=-90,
+          clips=[C("idleBreathe", -100), C("walkLinkL", -100), C("nodSoft", 10)],
+          faces=[F(0, "bigHappy")], path=walk_path(boy, 0, n)),
+    actor("girl", girl(0), yaw=-90,
+          clips=[C("idleBreathe", -100), C("walkLinkR", -100)],
+          faces=[F(0, "happyArcs"), F(16, "bigHappy")],
+          path=walk_path(girl, 0, n), prop="rose", prop_hand="R"),
+], cam([
+    K(0, mid(0, 3.8), 7.5, 12, 4.2, "easeInOutQuad"),
+    K(n, mid(n, 3.8), 6.2, -45, 3.5, "linear"),
+], 47), vfx=[heart()], t0=BOUNDS[14], shadow_extent=45)
 
-# S17 14.20-15.20 look at each other
-add({"id":"s17_look_each_other","frames":0,"set":"tabletPlaza","look":"DAY_SUN",
- "shadow":{"focus":[-4,0,-6],"extent":50},
- "actors":[
-   {"character":"boy","pos":[-5.2,-1.0],"yaw":-85,"faces":[F(0,"bigHappy"),F(15,"dotSmile")],"clips":[C("walk",-100),C("reachForward",-20)],
-    "path":[{"f":0,"pos":[-5.2,-1.0]},{"f":30,"pos":[-7.6,-1.0]}],"look":[-0.03,0.0]},
-   {"character":"girl","pos":[-6.1,-1.0],"yaw":-95,"faces":[F(0,"bigHappy"),F(15,"happyArcs")],"clips":[C("walk",-100),C("reachForward",-20)],
-    "path":[{"f":0,"pos":[-6.1,-1.0]},{"f":30,"pos":[-8.5,-1.0]}],"look":[0.03,0.0]}
- ],
- "vfx":[bow(1), linked_heart(1, y=3.0, zoff=0.7)],
- "camera":cam([K(0,[-3.0,4.3,6.0],[-6.2,3.8,-1.0]),K(30,[-4.2,4.3,5.2],[-7.2,3.8,-1.0],"linear")],47)
-})
+# S16 13.30-14.20  Romantic crane up & they glance at each other
+n = length(15)
+add("s16_crane_glance", "DAY_SUN", [
+    actor("boy", boy(0), yaw=-90,
+          yaw_keys=YK((0, -90, "sine"), (14, -62, "sine"), (n, -90, "sine")),
+          clips=[C("idleBreathe", -100), C("walkLinkL", -100)],
+          faces=[F(0, "bigHappy"), F(14, "dotSmile")],
+          path=walk_path(boy, 0, n), look=[-0.02, 0.0]),
+    actor("girl", girl(0), yaw=-90,
+          yaw_keys=YK((0, -90, "sine"), (14, -118, "sine"), (n, -90, "sine")),
+          clips=[C("idleBreathe", -100), C("walkLinkR", -100), C("laughBounce", 8)],
+          faces=[F(0, "bigHappy"), F(14, "laugh")],
+          path=walk_path(girl, 0, n), prop="rose", prop_hand="R", look=[0.02, 0.0]),
+], cam([
+    K(0, mid(0, 3.6), 9.0, -45, 3.2, "easeInOutSine"),
+    K(n, mid(n, 3.8), 12.5, 12, 7.6, "linear"),
+], 46, roll=-3), vfx=[heart()], t0=BOUNDS[15], shadow_extent=55)
 
-# S18 15.20-15.80 dusk shift
-add({"id":"s18_dusk_shift","frames":0,"set":"tabletPlaza","look":"DUSK_MAGENTA",
- "shadow":{"focus":[-6,0,-8],"extent":55},
- "setParams":{"houses":{"lit":0.7}},
- "actors":[
-   {"character":"boy","pos":[-7.6,-1.0],"yaw":-90,"faces":[F(0,"bigHappy")],"clips":[C("walk",-100),C("reachForward",-20)],
-    "path":[{"f":0,"pos":[-7.6,-1.0]},{"f":18,"pos":[-9.0,-1.0]}]},
-   {"character":"girl","pos":[-8.5,-1.0],"yaw":-90,"faces":[F(0,"happyArcs")],"clips":[C("walk",-100),C("reachForward",-20)],
-    "path":[{"f":0,"pos":[-8.5,-1.0]},{"f":18,"pos":[-9.9,-1.0]}]}
- ],
- "vfx":[bow(1), linked_heart(1, y=3.0, zoff=0.7)],
- "camera":cam([K(0,[-5.0,4.5,7.5],[-8.2,3.7,-1.5]),K(18,[-5.8,4.4,6.8],[-8.8,3.7,-1.5],"linear")],46)
-})
+# S17 14.20-15.20  Over-the-shoulder laughs while walking hand-in-hand
+n = length(16)
+add("s17_walk_laugh", "DAY_SUN", [
+    actor("boy", boy(0), yaw=-90,
+          clips=[C("idleBreathe", -100), C("walkLinkL", -100), C("headTurnLeft", 6)],
+          faces=[F(0, "bigHappy"), F(14, "laugh")], path=walk_path(boy, 0, n)),
+    actor("girl", girl(0), yaw=-90,
+          clips=[C("idleBreathe", -100), C("walkLinkR", -100), C("laughBounce", 4)],
+          faces=[F(0, "laugh"), F(18, "bigHappy")],
+          path=walk_path(girl, 0, n), prop="rose", prop_hand="R"),
+], cam([
+    K(0, mid(0, 3.9), 5.2, 32, 4.0, "easeInOutSine"),
+    K(n, mid(n, 3.9), 4.6, 82, 4.5, "linear"),
+], 45, roll=4), vfx=[heart()], t0=BOUNDS[16], shadow_extent=38)
 
-# S19 15.80-16.90 final close two-shot
-add({"id":"s19_final_close","frames":0,"set":"tabletPlaza","look":"DUSK_MAGENTA",
- "shadow":{"focus":[-7,0,-6],"extent":45},
- "actors":[
-   {"character":"boy","pos":[-8.8,-1.0],"yaw":-100,"faces":[F(0,"bigHappy"),F(18,"dotSmile")],"clips":[C("reachForward",-20)],"look":[-0.03,0.0]},
-   {"character":"girl","pos":[-9.7,-1.0],"yaw":80,"faces":[F(0,"bigHappy"),F(18,"happyArcs")],"clips":[C("reachForward",-20)],"look":[0.03,0.0]}
- ],
- "vfx":[bow(1), linked_heart(1, y=3.0, zoff=0.7), {"type":"props","follow":1,"lag":0,"items":[
-        {"shape":"cyl","pos":[0.55,2.7,0.8],"size":[0.06,1.2],"color":"#3f8a3a","rotZ":-0.4},
-        {"shape":"box","pos":[0.75,3.25,0.8],"size":[0.22,0.22,0.22],"color":"#d62828"},
-        {"shape":"box","pos":[0.75,3.42,0.8],"size":[0.12,0.12,0.12],"color":"#ff4b5c"},
-    ]}],
- "camera":cam([K(0,[-8.0,4.4,3.5],[-9.2,4.0,-1.0]),K(33,[-8.3,4.4,3.0],[-9.2,4.05,-1.0],"easeOutQuad")],45)
-})
+# S18 15.20-15.80  Dusk shift whip arc as they slow and turn toward each other
+n = length(17)
+add("s18_dusk_whip", "DUSK_MAGENTA", [
+    actor("boy", boy(0), yaw=-90,
+          yaw_keys=YK((0, -90, "sine"), (n, -45, "sine")),
+          clips=[C("idleBreathe", -100), C("walkLinkL", -100)],
+          faces=[F(0, "bigHappy")], path=walk_path(boy, 0, n)),
+    actor("girl", girl(0), yaw=-90,
+          yaw_keys=YK((0, -90, "sine"), (n, -135, "sine")),
+          clips=[C("idleBreathe", -100), C("walkLinkR", -100), C("shyTilt", 4)],
+          faces=[F(0, "bigHappy"), F(10, "dotSmile")],
+          path=walk_path(girl, 0, n), prop="rose", prop_hand="R"),
+], cam([
+    K(0, mid(0, 3.9), 6.2, 80, 4.0, "snap"),
+    K(n, mid(n, 4.0), 4.4, -20, 4.8, "easeOutQuad"),
+], 46, roll=7, shake=[{"f0": 0, "f1": 6, "ampDeg": [1.5, 0.8], "decay": 0.84}]),
+    vfx=[heart()], t0=BOUNDS[17], shadow_extent=45,
+    set_params={"houses": {"lit": 0.7}})
 
-# S20 16.90-18.84 pull-back hold
-add({"id":"s20_pullback_hold","frames":0,"set":"tabletPlaza","look":"DUSK_MAGENTA",
- "shadow":{"focus":[-8,0,-10],"extent":70},
- "actors":[
-   {"character":"boy","pos":[-8.8,-1.0],"yaw":-95,"faces":[F(0,"dotSmile"),F(30,"bigHappy")],"clips":[C("reachForward",-20)]},
-   {"character":"girl","pos":[-9.7,-1.0],"yaw":85,"faces":[F(0,"happyArcs"),F(30,"bigHappy")],"clips":[C("reachForward",-20)]}
- ],
- "vfx":[bow(1), linked_heart(1, y=3.0, zoff=0.7), {"type":"props","follow":1,"lag":0,"items":[
-        {"shape":"cyl","pos":[0.55,2.7,0.8],"size":[0.06,1.2],"color":"#3f8a3a","rotZ":-0.4},
-        {"shape":"box","pos":[0.75,3.25,0.8],"size":[0.22,0.22,0.22],"color":"#d62828"},
-        {"shape":"box","pos":[0.75,3.42,0.8],"size":[0.12,0.12,0.12],"color":"#ff4b5c"},
-    ]}],
- "camera":cam([K(0,[-7.0,4.6,6.0],[-9.2,3.8,-1.5]),K(40,[-4.5,6.0,16.0],[-8.5,3.2,-3.0],"easeOutQuad"),K(58,[-4.2,6.2,16.8],[-8.5,3.2,-3.0],"linear")],45)
-})
+# S19 15.80-16.90  Final romantic close two-shot, facing camera & each other
+n = length(18)
+add("s19_final_close", "DUSK_MAGENTA", [
+    actor("boy", boy(0), yaw=-45,
+          yaw_keys=YK((0, -45, "easeInOutSine"), (n, 15, "sine")),
+          clips=[C("idleBreathe", -100), C("leanIn", 4), C("holdHandL", 8)],
+          faces=[F(0, "bigHappy"), F(18, "dotSmile")],
+          path=walk_path(boy, 0, n), look=[-0.03, 0.0]),
+    actor("girl", girl(0), yaw=-135,
+          yaw_keys=YK((0, -135, "easeInOutSine"), (n, -15, "sine")),
+          clips=[C("idleBreathe", -100), C("shyTilt", 2), C("laughBounce", 14)],
+          faces=[F(0, "bigHappy"), F(18, "laugh")],
+          path=walk_path(girl, 0, n), prop="rose", prop_hand="R", look=[0.03, 0.0]),
+], cam([
+    K(0, [-9.5, 4.0, -1.25], 5.0, -20, 4.4, "easeInOutSine"),
+    K(n, [-9.9, 4.0, -1.25], 4.2, 25, 4.1, "linear"),
+], 44, roll=-2), vfx=[heart()], t0=BOUNDS[18], shadow_extent=38,
+    set_params={"houses": {"lit": 0.7}})
 
-# assign frames
-for i,s in enumerate(shots):
-    s['frames']=L(i)
+# S20 16.90-18.84  Grand sunset crane pull-back, still alive with gesture & petals
+n = length(19)
+add("s20_pullback_hold", "DUSK_MAGENTA", [
+    actor("boy", boy(0), yaw=15,
+          yaw_keys=YK((0, 15, "sine"), (n, 32, "sine")),
+          clips=[C("idleBreathe", -100), C("nodSoft", 8), C("headTurnLeft", 26)],
+          faces=[F(0, "dotSmile"), F(26, "bigHappy")], look=[-0.02, 0.0]),
+    actor("girl", girl(0), yaw=-15,
+          yaw_keys=YK((0, -15, "sine"), (n, -32, "sine")),
+          clips=[C("idleBreathe", -100), C("laughBounce", 12), C("shyTilt", 34)],
+          faces=[F(0, "laugh"), F(26, "bigHappy")],
+          prop="rose", prop_hand="R", look=[0.02, 0.0]),
+], cam([
+    K(0, [-10.0, 3.9, -1.25], 4.4, 25, 4.3, "easeOutQuad"),
+    K(40, [-9.8, 3.6, -1.4], 11.5, -5, 6.8, "easeOutQuad"),
+    K(n, [-9.6, 3.4, -1.6], 16.0, -28, 8.2, "linear"),
+], 45), vfx=[heart()], t0=BOUNDS[19], shadow_focus=[-9, 0, -5], shadow_extent=65,
+    set_params={"houses": {"lit": 0.7}})
 
-# fix camera key f ranges that exceed frame count? keys can be relative, but we used absolute f within shot; ensure last key <= frames-1 or u-like? we used f so ok if <= frames.
-# Also some keys used -1 for whip in which is allowed.
-
-story={"fps":FPS,"width":720,"height":960,"shots":shots,"cast":json.load(open('projects/rose-plaza/cast.json'))}
-# but schema for shotsFile takes shots and optional cast separately in build? final expects shots as shotsFile.
-# We'll write final.json directly as {shots: <shotsFile>, captions:[], audio:"audio/rose-plaza.wav"}
-open('projects/rose-plaza/story_raw.json','w').write(json.dumps(story,indent=1))
-print('shots',len(shots),'total',sum(s['frames'] for s in shots))
+# --- write outputs ----------------------------------------------------------
+total = sum(s["frames"] for s in shots)
+assert total == TOTAL, f"frame total {total} != {TOTAL}"
+cast = json.load(open("projects/rose-plaza/cast.json"))
+shots_file = {"fps": FPS, "width": 720, "height": 960, "shots": shots, "cast": cast}
+final = {"shots": shots_file, "captions": [], "audio": "audio/rose-plaza.wav"}
+open("projects/rose-plaza/final.json", "w").write(json.dumps(final, indent=1))
+open("projects/rose-plaza/story_raw.json", "w").write(json.dumps(shots_file, indent=1))
+print("shots", len(shots), "total frames", total)

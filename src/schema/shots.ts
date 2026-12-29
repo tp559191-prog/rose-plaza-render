@@ -16,6 +16,8 @@ export const actorSpec = z.object({
   character: z.string(),
   pos: z.tuple([z.number(), z.number()]), // x, z on the ground
   yaw: z.number().optional(), // degrees; 0 faces +Z
+  /** animated body turn over the shot (degrees), e.g. [{f:0,v:90},{f:10,v:0,ease:"sine"}] */
+  yawKeys: z.array(z.object({ f: z.number(), v: z.number(), ease: z.string().optional() }).strict()).optional(),
   /** clips layered in start order: a later clip overrides the channels it animates */
   clips: z.array(z.object({ clip: z.string(), at: z.number() }).strict()).optional(),
   /** face decal swaps: the expression shown from local frame f on */
@@ -29,8 +31,9 @@ export const actorSpec = z.object({
   /** false = never blink (default: blinks every 2.5 to 4 seconds) */
   blink: z.boolean().optional(),
   contactShadow: z.number().min(0).max(1).optional(),
-  /** item carried in the right hand */
-  prop: z.enum(["spear"]).optional(),
+  /** item carried in a hand */
+  prop: z.enum(["spear", "rose"]).optional(),
+  propHand: z.enum(["L", "R"]).optional(),
   propColor: z.string().optional(),
 }).strict();
 

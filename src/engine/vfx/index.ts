@@ -89,7 +89,7 @@ vfx.add("embers", (p, seed) => {
   });
   const pts = new THREE.Points(geo, mat);
   pts.frustumCulled = false;
-  return { object: pts, update: (f) => { mat.uniforms.uT.value = f / 30; } };
+  return { object: pts, update: (f) => { mat.uniforms.uT.value = (f + (p.tOffset ?? 0)) / 30; } };
 });
 
 // ---------------------------------------------------------------- flame (braziers, torches, hand fire)
@@ -437,4 +437,52 @@ vfx.add("props", (p) => {
     g.add(m);
   }
   return { object: g, update: () => {} };
+});
+
+// ---------------------------------------------------------------- petals
+// Soft drifting rose petals: a stateless field that wraps around its centre, for gentle continuous atmosphere.
+vfx.add("petals", (p, seed) => {
+  const n = p.count ?? 70, box: [number, number, number] = p.box ?? [26, 12, 20], centre: [number, number, number] = p.centre ?? [0, 4, -2];
+  const r = rng(p.fixedSeed ?? seed), base = new Float32Array(n * 3), rnd = new Float32Array(n * 4);
+  for (let i = 0; i < n; i++) { base.set([r(), r(), r()], i * 3); rnd.set([r(), r(), r(), r()], i * 4); }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(base, 3));
+  geo.setAttribute("aRnd", new THREE.BufferAttribute(rnd, 4));
+  const mat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, fog: false,
+    uniforms: {
+      uT: { value: 0 }, uBox: { value: new THREE.Vector3(...box) }, uCentre: { value: new THREE.Vector3(...centre) },
+      uSize: { value: p.size ?? 0.22 }, uPx: { value: 1920 },
+      uColA: { value: new THREE.Color(p.color ?? "#ffb3c6") }, uColB: { value: new THREE.Color(p.color2 ?? "#ffe3eb") },
+      uWind: { value: new THREE.Vector2(...(p.wind ?? [0.9, 0.25])) },
+    },
+    vertexShader: /* glsl */ `
+      attribute vec4 aRnd; uniform float uT, uSize, uPx; uniform vec3 uBox, uCentre; uniform vec2 uWind;
+      varying float vK, vMix;
+      void main() {
+        float sp = 0.6 + aRnd.x * 0.8;
+        vec3 q = position;
+        q.x = fract(q.x + uT * uWind.x * sp / uBox.x + sin(uT * (0.8 + aRnd.y) + aRnd.z * 6.28) * 0.6 / uBox.x);
+        q.y = fract(q.y - uT * (0.35 + aRnd.w * 0.55) * sp / uBox.y);
+        q.z = fract(q.z + uT * uWind.y * sp / uBox.z + cos(uT * (0.6 + aRnd.z) + aRnd.w * 6.28) * 0.5 / uBox.z);
+        vec4 mv = modelViewMatrix * vec4(uCentre + (q - 0.5) * uBox, 1.0);
+        gl_Position = projectionMatrix * mv;
+        float d = max(0.5, -mv.z);
+        gl_PointSize = min(40.0, uPx * 0.5 * uSize * (0.6 + aRnd.w) * projectionMatrix[1][1] / d);
+        vK = (0.45 + 0.55 * aRnd.y) * smoothstep(0.0, 0.08, q.y) * smoothstep(1.0, 0.88, q.y);
+        vMix = aRnd.z;
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uColA, uColB; varying float vK, vMix;
+      void main() {
+        vec2 c = gl_PointCoord - 0.5;
+        c.x *= 0.8 + 0.35 * sin(vMix * 12.0);
+        float r = length(c * vec2(1.25, 1.0)) * 2.0;
+        float a = smoothstep(1.0, 0.35, r) * vK * 0.72;
+        gl_FragColor = vec4(mix(uColA, uColB, vMix), a);
+      }`,
+  });
+  const pts = new THREE.Points(geo, mat);
+  pts.frustumCulled = false;
+  return { object: pts, update: (f) => { mat.uniforms.uT.value = (f + (p.tOffset ?? 0)) / 30; } };
 });
